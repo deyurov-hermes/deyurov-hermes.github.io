@@ -31,15 +31,20 @@
   figcaption{font-size:.8rem;color:var(--muted);padding:8px 12px}
   /* карта */
   #mapbox{position:relative;background:#0a0d10;border-radius:12px;overflow:hidden}
-  #gmap{width:100%;display:block}
-  .marker{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;border:2px solid #fff;cursor:pointer;box-shadow:0 0 6px rgba(0,0,0,.6)}
-  .marker:hover{z-index:5}
-  .marker.money{background:#7ac74f}
-  .marker.car{background:#4d9de0}
-  .marker.weapon{background:#e05252}
-  .marker.eegg{background:#b07ae0}
-  .marker.sel{outline:3px solid #fff}
-  #tip{position:absolute;background:#000d;color:var(--text);padding:6px 10px;border-radius:6px;font-size:.8rem;pointer-events:none;display:none;max-width:260px;z-index:6;border:1px solid var(--accent)}
+  #gmap{width:100%;display:block;cursor:crosshair}
+  .num{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;color:#fff;font-weight:bold;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.8);z-index:3}
+  .num.money{background:#2e7d32}
+  .num.car{background:#1565c0}
+  .num.weapon{background:#c62828}
+  .num.eegg{background:#7b1fa2}
+  .num:hover{transform:translate(-50%,-50%) scale(1.3);z-index:5}
+  #tip{position:absolute;background:#000d;color:var(--text);padding:8px 12px;border-radius:8px;font-size:.9rem;pointer-events:none;display:none;max-width:300px;z-index:6;border:1px solid var(--accent)}
+  .mapbtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .mapbtns button{background:#232a33;color:var(--text);border:1px solid #2a303a;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:.9rem}
+  .mapbtns button.active{border-color:var(--accent);color:var(--accent)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;color:var(--muted);margin:10px 0}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .legend i{width:14px;height:14px;border-radius:50%;display:inline-block}
   .mapnote{font-size:.8rem;color:var(--muted);margin-top:8px}
   table{width:100%;border-collapse:collapse;font-size:.92rem}
   td,th{padding:8px 10px;border-bottom:1px solid #2a303a;text-align:left;vertical-align:top}
@@ -239,11 +244,22 @@
 <!-- КАРТА -->
 <section id="map">
 <h2>🗺 Карта с точками</h2>
+<div class="mapbtns">
+  <button id="btn-minimap" class="active">Схема дорог</button>
+  <button id="btn-atlas">Атлас</button>
+  <button id="btn-sat">Спутник</button>
+</div>
+<div class="legend">
+  <span><i style="background:#2e7d32"></i>деньги</span>
+  <span><i style="background:#1565c0"></i>машины</span>
+  <span><i style="background:#c62828"></i>оружие</span>
+  <span><i style="background:#7b1fa2"></i>пасхалки</span>
+</div>
 <div id="mapbox">
-  <img id="gmap" src="img/gta_map.png" alt="Карта San Andreas (спутник, собран из тайлов gtamap.io)">
+  <img id="gmap" src="img/gta_map_minimap.png" alt="Карта San Andreas — схема дорог">
   <div id="tip"></div>
 </div>
-<p class="mapnote">Спутниковая карта собрана из открытых тайлов gtamap.io (z4). Точки схематичные — если промахнулись на пару сотен метров, осмотрись: ориентиры в подсказках точные. Полная интерактивная карта с 1269 метками: <a href="https://gtamap.io/gta-5-interactive-map/" style="color:var(--accent2)">gtamap.io</a>, координаты тайников: <a href="https://gta-cheat.com/gta-5-map" style="color:var(--accent2)">gta-cheat.com/gta-5-map</a>.</p>
+<p class="mapnote">Наведи или тапни на номер — всплывёт подсказка. «Схема дорог» — самый читаемый вид; «Спутник» — как в игре сверху. Точки привязаны к районам: если промах на пару сотен метров, ориентируйся по названию. Полная интерактивная карта с 1269 метками: <a href="https://gtamap.io/gta-5-interactive-map/" style="color:var(--accent2)">gtamap.io</a>.</p>
 </section>
 
 <!-- ГАЛЕРЕЯ -->
@@ -282,53 +298,71 @@
 
 <script>
 const markers=[
- // x,y in 4096px coords, type, title, text
- {x:2000,y:1100,t:'eegg',ti:'Mount Chiliad',s:'Мурал на канатке. НЛО за 100% в ~3:00 в грозу. Лицо-пасхалка на склоне. На вершину поднимайся пешком или на канатке от станции внизу.'},
- {x:1700,y:1600,t:'weapon',ti:'Fort Zancudo',s:'Истребитель Lazer, танки Rhino, Cargobob, склад оружия. НЛО за 100% сверху. Вход = 4 звезды, сохранись.'},
- {x:900,y:800,t:'eegg',ti:'Paleto Bay / Paleto Cove',s:'Затонувшее НЛО к северо-востоку в океане (без условий). Доки Sonar Collections ($250к) → подлодка + бочки отходов.'},
- {x:2400,y:1750,t:'eegg',ti:'Alamo Sea',s:'Соленое озеро. Разбившийся самолёт с оружием. Пир Galilee — гидросамолёт Dodo.'},
- {x:2900,y:1800,t:'eegg',ti:'Sandy Shores',s:'Лагерь хиппи «Beam Me Up» — НЛО за 100%. Yellow Jack Inn — кровавые следы. Аэродром — стант-самолёт Mallard.'},
- {x:3150,y:950,t:'eegg',ti:'Mount Gordo',s:'Призрак Джолин на восточном пике, 23:00–00:00, надпись JOCK. Кейс $8000 под разбившимся самолётом-опылителем.'},
- {x:1000,y:3400,t:'car',ti:'Los Santos (центр)',s:'Парковки со спорткарами, магазины для ограблений, амму-нации.'},
- {x:1000,y:3250,t:'car',ti:'Rockford Hills — Portola Drive',s:'Adder (самая быстрая тачка) у Sessanta Nove. Super Diamond за «Мальчишник».'},
- {x:1600,y:3100,t:'car',ti:'LSIA',s:'Mammatus, Cuban 800, Velum, Shamal, Luxor, Atomic Blimp по звонку.'},
- {x:800,y:1300,t:'money',ti:'Pacific Bluffs (океан)',s:'Кейс $25 000 у затонувшей субмарины — самый жирный подводный тайник.'},
- {x:1500,y:1450,t:'money',ti:'Chiliad Mountain State Wilderness',s:'Лагерь альтруистов: 4 доставки Тревором → бойня → 4×$25 000 + RPG.'},
- {x:1300,y:1900,t:'eegg',ti:'Great Chaparral',s:'Заброшенная шахта: взорви вход, внутри труп и детектив Айзека. Рядом событие «No Country for Old Men».'},
- {x:2200,y:2000,t:'eegg',ti:'Событие «Thelma & Louise»',s:'Случайное событие у дамбы — парочка и кабриолет. Дальше ты знаешь.'},
- {x:1900,y:2600,t:'eegg',ti:'Braddock Pass',s:'Золотое дерево, светится только ночью.'},
- {x:2900,y:3000,t:'money',ti:'Palomino Highlands',s:'Кейсы: пароход $7 000 (колесо) и разбитый самолёт $16 500 (под хвостом).'},
- {x:2450,y:3050,t:'money',ti:'Tataviam / N.O.O.S.E.',s:'Кейс $20 000 в корме сухогруза.'},
- {x:1250,y:3350,t:'car',ti:'Strawberry',s:'Ночной спавн Unmarked Police Cruiser под эстакадой Olympic Fwy.'},
- {x:2900,y:2600,t:'eegg',ti:'Cypress Flats — склад Fridgit',s:'Снеговик за коробками: стреляй сквозь щель ворот.'},
+ // x,y in 4096px (векторная минимапа gtamap.io, проверено по рельефу)
+ {x:1638,y:410,t:'eegg',ti:'Mount Chiliad',s:'Мурал на станции канатки. НЛО за 100% в ~3:00 в грозу. Лицо-пасхалка на склоне. Подъём пешком или на канатке от станции внизу.'},
+ {x:1331,y:860,t:'weapon',ti:'Fort Zancudo',s:'Истребитель Lazer, танки Rhino, Cargobob, склад оружия. НЛО за 100% сверху. Вход = 4 звезды, сохранись.'},
+ {x:307,y:307,t:'eegg',ti:'Paleto Bay',s:'Затонувшее НЛО в океане к северу (без условий, подлодка). Доки Sonar Collections ($250к) в Paleto Cove → подлодка + 30 бочек отходов.'},
+ {x:2750,y:1850,t:'eegg',ti:'Alamo Sea',s:'Солёное озеро. Разбившийся самолёт с оружием на берегу. Пир Galilee (север озера) — гидросамолёт Dodo.'},
+ {x:3000,y:1800,t:'eegg',ti:'Sandy Shores',s:'Лагерь хиппи «Beam Me Up» юго-восточнее — НЛО за 100%. Yellow Jack Inn (западный берег) — кровавые следы.'},
+ {x:2900,y:2100,t:'car',ti:'Sandy Shores Airfield',s:'Стант-самолёт Mallard (Time Trials), вертолёты, крыло Dodo у пирса Galilee.'},
+ {x:3840,y:820,t:'eegg',ti:'Mount Gordo',s:'Призрак Джолин на восточном пике, строго 23:00–00:00, надпись JOCK. Кейс $8 000 под разбившимся самолётом-опылителем у берега.'},
+ {x:1200,y:3200,t:'eegg',ti:'Los Santos',s:'Город: парковки со спорткарами в West Vinewood/Del Perro, ограбления магазинов, снеговик на складе Fridgit в Cypress Flats.'},
+ {x:1400,y:2600,t:'car',ti:'Rockford Hills',s:'Adder (самая быстрая тачка) у Sessanta Nove на Portola Drive. Super Diamond — награда за «Мальчишник».'},
+ {x:900,y:2750,t:'car',ti:'LSIA (аэропорт)',s:'Mammatus, Cuban 800, Velum, Shamal, Luxor, Blimp по звонку. 3 звезды без своего ангара.'},
+ {x:1050,y:1250,t:'money',ti:'Pacific Bluffs (океан)',s:'Кейс $25 000 у затонувшей субмарины — самый жирный подводный тайник. Акваланг или субмарина.'},
+ {x:1250,y:1050,t:'money',ti:'Лагерь альтруистов',s:'Горы Chiliad Mountain Wilderness. Тревор привозит 4 пассажиров → бойня → 4×$25 000 + RPG + штурм. ружьё.'},
+ {x:1900,y:2050,t:'eegg',ti:'Great Chaparral',s:'Заброшенная шахта: взорви вход RPG → труп Айзека, детективная линия Майкла. Рядом событие «No Country for Old Men».'},
+ {x:2200,y:2300,t:'eegg',ti:'Событие «Thelma & Louise»',s:'Случайное событие у обрыва у дамбы — парочка и кабриолет. Финал как в фильме.'},
+ {x:1000,y:700,t:'eegg',ti:'Braddock Pass',s:'Золотое дерево — светится только ночью.'},
+ {x:3100,y:2900,t:'money',ti:'Palomino Highlands',s:'Кейсы: пароход $7 000 (у колеса) и разбитый самолёт $16 500 (под хвостом).'},
+ {x:2500,y:3000,t:'money',ti:'Tataviam / N.O.O.S.E.',s:'Кейс $20 000 в корме сухогруза. Тут же крыша NOOSE HQ с бесплатным Buzzard.'},
+ {x:1300,y:3100,t:'car',ti:'Strawberry',s:'Ночной спавн Unmarked Police Cruiser под эстакадой Olympic Fwy. Граффити «Turn Back» под мостом у Ammu-Nation.'},
+ {x:1750,y:2700,t:'eegg',ti:'Озеро Vinewood',s:'Гидросамолёт Dodo (бонус вернувшимся), парковка спорткаров у Kortz Center.'},
 ];
 const box=document.getElementById('mapbox');
 const tip=document.getElementById('tip');
 const img=document.getElementById('gmap');
+function showTip(mk,e){
+  tip.innerHTML='<b>'+mk.ti+'</b><br>'+mk.s;
+  tip.style.display='block';
+  const br=box.getBoundingClientRect();
+  let lx=e.clientX-br.left+14, ly=e.clientY-br.top+14;
+  if(lx>br.width-310) lx-=330;
+  if(ly>br.height-150) ly-=170;
+  tip.style.left=lx+'px'; tip.style.top=ly+'px';
+}
 function place(){
-  document.querySelectorAll('.marker').forEach(m=>m.remove());
-  const r=img.getBoundingClientRect();
-  markers.forEach(mk=>{
+  document.querySelectorAll('.num').forEach(m=>m.remove());
+  markers.forEach((mk,i)=>{
     const d=document.createElement('div');
-    d.className='marker '+mk.t;
+    d.className='num '+mk.t;
+    d.textContent=i+1;
     d.style.left=(mk.x/4096*100)+'%';
     d.style.top=(mk.y/4096*100)+'%';
-    d.addEventListener('mouseenter',e=>{
-      tip.innerHTML='<b>'+mk.ti+'</b><br>'+mk.s;
-      tip.style.display='block';
-      const br=box.getBoundingClientRect();
-      let lx=e.clientX-br.left+12, ly=e.clientY-br.top+12;
-      if(lx>br.width-280) lx-=300;
-      if(ly>br.height-140) ly-=160;
-      tip.style.left=lx+'px'; tip.style.top=ly+'px';
-    });
+    d.addEventListener('mouseenter',e=>showTip(mk,e));
+    d.addEventListener('mousemove',e=>showTip(mk,e));
     d.addEventListener('mouseleave',()=>{tip.style.display='none'});
+    d.addEventListener('click',e=>{e.stopPropagation();showTip(mk,e);setTimeout(()=>{tip.style.display='none'},4000)});
     box.appendChild(d);
   });
 }
 img.addEventListener('load',place);
 place();
 window.addEventListener('resize',place);
+// переключение стилей карты
+const styles={
+ 'btn-minimap':'img/gta_map_minimap.png',
+ 'btn-atlas':'img/gta_map_atlas.png',
+ 'btn-sat':'img/gta_map.png'
+};
+Object.keys(styles).forEach(id=>{
+  document.getElementById(id).addEventListener('click',()=>{
+    img.src=styles[id];
+    document.querySelectorAll('.mapbtns button').forEach(b=>b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    place();
+  });
+});
 </script>
 </body>
 </html>
