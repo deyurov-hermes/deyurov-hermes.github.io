@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTA 5 — гайд по секретам, деньгам, машинам и пасхалкам</title>
+<style>
+  :root{--bg:#111418;--card:#1b2027;--accent:#f0a93b;--accent2:#4db6ac;--text:#e8eaed;--muted:#9aa0a6;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.55}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 80px}
+  header{padding:32px 0 8px;text-align:center}
+  h1{font-size:2rem;color:var(--accent)}
+  header p{color:var(--muted);margin-top:8px}
+  nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:10;border-bottom:1px solid #2a303a}
+  nav a{color:var(--accent2);text-decoration:none;padding:6px 14px;border:1px solid #2a303a;border-radius:20px;font-size:.9rem}
+  nav a:hover{background:#232a33}
+  section{margin-top:44px}
+  h2{color:var(--accent);font-size:1.5rem;margin-bottom:16px;border-bottom:2px solid #2a303a;padding-bottom:8px}
+  h3{color:var(--accent2);margin:18px 0 6px}
+  .card{background:var(--card);border-radius:12px;padding:16px 20px;margin-bottom:14px;border-left:4px solid var(--accent)}
+  .card.cash{border-left-color:#7ac74f}
+  .card.car{border-left-color:#4d9de0}
+  .card.weapon{border-left-color:#e05252}
+  .card.eegg{border-left-color:#b07ae0}
+  .tag{display:inline-block;font-size:.72rem;background:#2a303a;color:var(--muted);border-radius:4px;padding:2px 8px;margin-right:6px;vertical-align:middle}
+  .tag.req{color:#ffab91}
+  img{max-width:100%;border-radius:10px;display:block}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  figure{background:var(--card);border-radius:10px;overflow:hidden}
+  figcaption{font-size:.8rem;color:var(--muted);padding:8px 12px}
+  /* карта */
+  #mapbox{position:relative;background:#0a0d10;border-radius:12px;overflow:hidden}
+  #gmap{width:100%;display:block}
+  .marker{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;border:2px solid #fff;cursor:pointer;box-shadow:0 0 6px rgba(0,0,0,.6)}
+  .marker:hover{z-index:5}
+  .marker.money{background:#7ac74f}
+  .marker.car{background:#4d9de0}
+  .marker.weapon{background:#e05252}
+  .marker.eegg{background:#b07ae0}
+  .marker.sel{outline:3px solid #fff}
+  #tip{position:absolute;background:#000d;color:var(--text);padding:6px 10px;border-radius:6px;font-size:.8rem;pointer-events:none;display:none;max-width:260px;z-index:6;border:1px solid var(--accent)}
+  .mapnote{font-size:.8rem;color:var(--muted);margin-top:8px}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  td,th{padding:8px 10px;border-bottom:1px solid #2a303a;text-align:left;vertical-align:top}
+  th{color:var(--accent2)}
+  .warn{background:#2a2320;border-left:4px solid #e0a052;padding:12px 16px;border-radius:8px;margin:16px 0;font-size:.92rem}
+  code{background:#232a33;padding:2px 6px;border-radius:4px;font-size:.85em}
+  ul{padding-left:22px}
+  li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>GTA 5 — гайд по секретам</h1>
+  <p>Деньги · Машины · Оружие · Пасхалки и локации — для одиночной сюжетки. Нажми на точку на карте, чтобы узнать место.</p>
+</header>
+
+<nav>
+  <a href="#money">💰 Деньги</a>
+  <a href="#cars">🚗 Машины и транспорт</a>
+  <a href="#weapons">🔫 Оружие</a>
+  <a href="#eggs">🛸 Пасхалки и локации</a>
+  <a href="#map">🗺 Карта</a>
+  <a href="#gallery">🖼 Картинки</a>
+  <a href="#tips">💡 Советы</a>
+</nav>
+
+<!-- ДЕНЬГИ -->
+<section id="money">
+<h2>💰 Где найти бабло</h2>
+
+<div class="card cash">
+  <h3>Подводные тайники (Hidden Packages) — сумки с деньгами</h3>
+  <p>11 подводных кейсов + 4 чемодана в лагере альтруистов. Подводные — разово, после сбора на месте остаётся мелочь (выполняй в одном прохождении до перезахода).</p>
+  <table>
+    <tr><th>Где</th><th>Ориентир</th><th>Сумма</th></tr>
+    <tr><td>Pacific Bluffs (юго-запад океана)</td><td>Затонувшая субмарина, у люка</td><td><b>$25 000</b> — самый жирный</td></tr>
+    <tr><td>Tataviam / N.O.O.S.E. (восток)</td><td>Корма сломанного сухогруза</td><td>$20 000</td></tr>
+    <tr><td>Palomino Highlands</td><td>Под хвостом разбившегося cargo-самолёта</td><td>$16 500</td></tr>
+    <tr><td>Paleto Bay (дно)</td><td>У хвоста разбившегося самолёта</td><td>$12 000</td></tr>
+    <tr><td>Fort Zancudo</td><td>В фюзеляже разбитого самолёта</td><td>$12 500</td></tr>
+    <tr><td>Humane Labs</td><td>Ящик у разбитого грузовика</td><td>$10 000</td></tr>
+    <tr><td>Fort Zancudo (берег)</td><td>На корме буксира</td><td>$9 000</td></tr>
+    <tr><td>Banning</td><td>Мелководье, затонувшая баржа</td><td>$7 500</td></tr>
+    <tr><td>Mount Gordo</td><td>Под разбившимся самолётом-опылителем</td><td>$8 000</td></tr>
+    <tr><td>Elysian Island</td><td>Корма танкера у красных буёв</td><td>$11 000</td></tr>
+    <tr><td>Palomino Highlands</td><td>Колесо колёсного парохода</td><td>$7 000</td></tr>
+  </table>
+  <p><span class="tag">Совет</span>Banning — мелководье, первый кейс берётся без акваланга. Для остального купи доки Sonar Collections ($250 000, Тревор) — там дают подлодку, и заодно собираются 30 бочек ядерных отходов ещё на ~$250к.</p>
+</div>
+
+<div class="card cash">
+  <h3>Лагерь альтруистов — $100 000 разом</h3>
+  <p>Играя за Тревора, подвози автостопщиков и «случайные события»-пассажиров не туда, куда просят, а в лагерь альтруистов (горы Chiliad Mountain State Wilderness). После 4-й доставки культ попытается принести тебя в жертву → перестреляй их, и по лагерю валяются <b>4 чемодана по $25 000</b> плюс RPG и штурмовое ружьё.</p>
+  <p><span class="tag req">Важно</span>Деньги появляются только во время этого события — не уходи, пока не собрал.</p>
+</div>
+
+<div class="card cash">
+  <h3>Ограбления магазинов</h3>
+  <p>Войди в любой магазин (24/7, Ammu-Nation нельзя), наведи оружие на кассира — вынесешь кассу (~$500–1000 за раз). Черёд из 20+ магазинов по карте. Полиция приходит быстро — имей маршрут отхода.</p>
+</div>
+
+<div class="card cash">
+  <h3>Запретка и акции</h3>
+  <ul>
+    <li><b>Lester's Assassinations</b> — сюжетные убийства Лестера: вкладывай деньги всех трёх героев в акции по подсказкам из гайдов → можно получить десятки миллионов. Это главный «чит на деньги» без читов.</li>
+    <li><b>Случайное событие «No Country for Old Men»</b> (северо-запад, у трассы): сцена из «Старикам тут не место» — трупы и чемодан с деньгами.</li>
+    <li>Банкоматы: уронишь банкомат машиной или взрывом — выпадут наличные (немного, но смешно).</li>
+  </ul>
+</div>
+</section>
+
+<!-- МАШИНЫ -->
+<section id="cars">
+<h2>🚗 Машины и транспорт</h2>
+
+<div class="card car">
+  <h3>Топ угонов в сюжетке</h3>
+  <table>
+    <tr><th>Тачка</th><th>Где</th><th>Как</th></tr>
+    <tr><td><b>Truffade Adder</b> (аналог Bugatti Veyron, самая быстрая)</td><td>Rockford Hills, Portola Drive, у магазина Sessanta Nove (рядом с конной статуей у дома Майкла)</td><td>Стоит припаркованной; если места пусто — покатайся по кругу и вернись</td></tr>
+    <tr><td><b>Cheetah / Banshee / Voltic</b></td><td>Парковки West Vinewood и Del Perro</td><td>Рандомный пул спорткаров, прогони несколько кругов</td></tr>
+    <tr><td><b>Duke O'Death</b> (бронированный маслкар)</td><td>Сарай El Burro Heights / нефтяные поля Grand Senora</td><td>Пройди случайное событие «Duel» на Route 68 (бонус для вернувшихся игроков)</td></tr>
+    <tr><td><b>Rhino (танк)</b></td><td>Fort Zancudo</td><td>Зайти на базу → 4 звезды → армия выкатывает танки → вытащи водителя. Либо купить в Warstock Cache & Carry</td></tr>
+    <tr><td><b>P-996 Lazer (истребитель)</b></td><td>Fort Zancudo, у взлётки и у северо-западных ангаров</td><td>Залететь низко, заскочить в кабину и сразу взлетать</td></tr>
+    <tr><td><b>Buzzard (боевой вертолёт)</b></td><td>Крыша NOOSE HQ, Sustancia Road</td><td>Прилететь/спуститься на парашюте на крышу — звёзд не будет</td></tr>
+    <tr><td><b>Cargobob</b></td><td>Helipad в Fort Zancudo</td><td>Пилот уже в кабине — быстрое решение</td></tr>
+    <tr><td><b>Submersible (подлодка)</b></td><td>Доки Sonar Collections, Paleto Cove</td><td>Купить доки за $250 000. Альтернатива: финал The Merryweather Heist (Offshore)</td></tr>
+    <tr><td><b>Space Docker</b> (пикап с огнём и звуком НЛО)</td><td>Гараж Omega у RON Alternates Wind Farm</td><td>Награда за 50 деталей НЛО (Spaceship Parts)</td></tr>
+    <tr><td><b>Enus Super Diamond</b> (люкс-седан бесплатно)</td><td>Остаётся в Rockford Hills</td><td>Пройти побочку «Мальчишник» (Bachelor Party)</td></tr>
+    <tr><td><b>Unmarked Police Cruiser</b></td><td>Под эстакадой Olympic Fwy, парковка у метро, Strawberry</td><td>Появляется только ночью</td></tr>
+    <tr><td><b>Park Ranger SUV</b></td><td>За надписью Vinewood и у тюрьмы Bolingbroke</td><td>Только спавн</td></tr>
+  </table>
+</div>
+
+<div class="card car">
+  <h3>Гражданская авиация</h3>
+  <ul>
+    <li><b>Mammatus, Cuban 800</b> — западная площадка LSIA (3 звезды без своего ангара); <b>Velum</b> — у ангара A17; <b>Shamal, Luxor</b> — юго-восток LSIA.</li>
+    <li><b>Mallard (стант-самолёт)</b> — Sandy Shores Airfield, запускает Time Trials.</li>
+    <li><b>Dodo (гидросамолёт)</b> — озеро Vinewood и пир Galilee (бонус для вернувшихся).</li>
+    <li><b>Atomic Blimp</b> — вызывается по телефону.</li>
+  </ul>
+</div>
+</section>
+
+<!-- ОРУЖИЕ -->
+<section id="weapons">
+<h2>🔫 Оружие</h2>
+
+<div class="card weapon">
+  <h3>Где брать бесплатно</h3>
+  <ul>
+    <li><b>Fort Zancudo</b> — главный склад: на базе лежит стрелковка, RPG, миниган в бункерах и технике; плюс сам факт визита = танк и истребитель. Сохранись перед заходом.</li>
+    <li><b>Лагерь альтруистов</b> — RPG и Assault Shotgun (после бойни, см. раздел «Деньги»).</li>
+    <li><b>Разбившийся самолёт у Alamo Sea</b> — тайник с оружием на месте крушения (отмечен на интерактивных картах в слое Weapons).</li>
+    <li><b>Ammu-Nation</b> — обычные закупки; на этаже каждого магазина есть бесплатные броня и аптечка на верхних полках.</li>
+    <li><b>Suburban / стрелковые клубы</b> — испытания дают скидки на оружие.</li>
+  </ul>
+</div>
+
+<div class="card weapon">
+  <h3>Экзотика</h3>
+  <ul>
+    <li><b>Railgun</b> — только в особых изданиях/версиях Enhanced.</li>
+    <li><b>Термальный снайперский прицел</b> — в миссии «Predator»; в лесу среди тепловых пятен братьев О'Нилов мелькает лишняя сигнатура… это Бигфут.</li>
+    <li><b>Minigun</b> — на Fort Zancudo и в поздних миссиях.</li>
+  </ul>
+</div>
+</section>
+
+<!-- ПАСХАЛКИ -->
+<section id="eggs">
+<h2>🛸 Пасхалки, локации и приколы</h2>
+
+<div class="card eegg">
+  <h3>4 НЛО</h3>
+  <ul>
+    <li><b>Затонувшее НЛО</b> — дно океана к северо-востоку от Paleto Bay. Доступно <b>без условий</b>, нужна подлодка. Единственное НЛО с начала игры.</li>
+    <li><b>НЛО над Mount Chiliad</b> — <span class="tag req">100%</span> на вершине в ~3:00 ночи в грозу/дождь.</li>
+    <li><b>НЛО над Fort Zancudo</b> — <span class="tag req">100%</span> на предельной высоте; при подлёте глушит двигатель (EMP) — бери парашют.</li>
+    <li><b>НЛО над лагерем хиппи (Sandy Shores)</b> — <span class="tag req">100%</span> над скульптурой «Beam Me Up».</li>
+  </ul>
+</div>
+
+<div class="card eegg">
+  <h3>Призрак Джолин на горе Гордо</h3>
+  <p>Восточный пик Mount Gordo, <b>строго 23:00–00:00</b>. Полупрозрачная женщина в белом; под ней кровью «JOCK». Подойдёшь близко — исчезнет, смотри через снайперку или камеру телефона. История разгадывается на внутриигровом сайте «Blood on the Rocks»: мужа-каскадёра Джока подозревали в её смерти.</p>
+  <p><span class="tag">Читам нет</span>С активными читами пасхалки такого рода не срабатывают.</p>
+</div>
+
+<div class="card eegg">
+  <h3>Замороженный инопланетянин (North Yankton)</h3>
+  <p>В Прологе после ограбления сверни к замёрзшей реке перед мостом — под льдом видно тело пришельца. Долго не задерживайся или провалишь миссию. Спокойно посмотреть можно позже, в миссии «Bury the Hatchet».</p>
+</div>
+
+<div class="card eegg">
+  <h3>Подводный люк (Lost)</h3>
+  <p>Круглый люк на глубине у восточного побережья — отсылка к сериалу «Lost». Не открывается; рядом звук-мorse. На предельной глубине давит субмарину — подплыви, послушай и уплывай.</p>
+</div>
+
+<div class="card eegg">
+  <h3>Мурал на Mount Chiliad и «история НЛО»</h3>
+  <p>На станции канатки на вершине — фреска: гора, НЛО, джетпак, яйцо и надпись «Come back when your story is complete». Расшифровка, признанная сообществом: символы намекают на три НЛО за 100% прохождения. Джетпак в сюжетке так и не нашли (в Online его добавили отдельно). На склоне Чилиад есть лицо — фанаты видят в нём Джесси Пинкмана из «Во все тяжкие».</p>
+</div>
+
+<div class="card eegg">
+  <h3>Бигфут</h3>
+  <ul>
+    <li><b>«The Last One»</b> — миссия за Франклина после 100%: охота на «снежного человека» с антиклиматичным финалом.</li>
+    <li><b>Настоящий Бигфут</b> — съешь все 27 растений пейоте по карте, потом 7 золотых пейоте (по одному в день недели, 5:30–8:00 утра, в туман/снег) → превратишься в саскуатча и получишь босс-файт с «Зверем» на Thomson Scrapyard.</li>
+  </ul>
+</div>
+
+<div class="card eegg">
+  <h3>Шахта в Great Chaparral</h3>
+  <p>Забетонированный вход в холмах — взорви (RPG/взрывчатка, Enhanced-версии), внутри тёмные тоннели и труп, связанный с «Murder Mystery» Майкла (дело продюсера Айзека и киностудии Richards Majestic). За разгадку дают два нуарных фильтра камеры.</p>
+</div>
+
+<div class="card eegg">
+  <h3>Прочие приколы</h3>
+  <ul>
+    <li><b>Снеговик</b> — склад Fridgit в Cypress Flats: прострели коробки сквозь щель ворот.</li>
+    <li><b>Кровавые следы</b> — бар Yellow Jack Inn, Sandy Shores.</li>
+    <li><b>«Thelma & Louise»</b> — случайное событие: парочка на кабриолете просит довезти — отвези к обрыву у дамбы, если знаешь, чем закончился фильм.</li>
+    <li><b>Надписи под мостом</b> — под эстакадой у Ammu-Nation в Strawberry: «Turn Back» → на противоположной опоре «Nothing here!».</li>
+    <li><b>Золотое дерево</b> — Braddock Pass, светится только ночью.</li>
+    <li><b>Внутри дамбы</b> — в одну из больших дамб можно заглянуть внутрь (пустые колоссальные залы).</li>
+    <li><b>Максим Пейн</b> — гавайка + лысина + борода + очки = Майкл как из Max Payne 3.</li>
+    <li><b>Мердок-мозаики / Space Docker</b> — 50 деталей НЛО → уникальный пикап.</li>
+    <li><b>Убийство Леоноры Джонсон</b> — 50 обрывков письма по карте → улика на режиссёра Дрейфуса → миссия «A Starlet in Vinewood».</li>
+    <li><b>Epsilon Program (Kifflom!)</b> — сайентологическая секта: 8 абсурдных миссий за Майкла (роби за $25к, носи 10 дней и т.д.). В финале можно отдать секте $2,1 млн или обмануть культ и забрать себе.</li>
+  </ul>
+</div>
+</section>
+
+<!-- КАРТА -->
+<section id="map">
+<h2>🗺 Карта с точками</h2>
+<div id="mapbox">
+  <img id="gmap" src="img/gta_map.png" alt="Карта San Andreas (спутник, собран из тайлов gtamap.io)">
+  <div id="tip"></div>
+</div>
+<p class="mapnote">Спутниковая карта собрана из открытых тайлов gtamap.io (z4). Точки схематичные — если промахнулись на пару сотен метров, осмотрись: ориентиры в подсказках точные. Полная интерактивная карта с 1269 метками: <a href="https://gtamap.io/gta-5-interactive-map/" style="color:var(--accent2)">gtamap.io</a>, координаты тайников: <a href="https://gta-cheat.com/gta-5-map" style="color:var(--accent2)">gta-cheat.com/gta-5-map</a>.</p>
+</section>
+
+<!-- ГАЛЕРЕЯ -->
+<section id="gallery">
+<h2>🖼 Картинки</h2>
+<div class="gallery">
+  <figure>
+    <img src="img/alien.jpg" alt="Замороженный инопланетянин">
+    <figcaption>Замороженный пришелец под льдом North Yankton — Пролог / Bury the Hatchet</figcaption>
+  </figure>
+  <figure>
+    <img src="img/ufo_underwater.jpg" alt="Затонувшее НЛО">
+    <figcaption>Затонувшее НЛО у Paleto Bay — доступно без 100%</figcaption>
+  </figure>
+  <figure>
+    <img src="img/route.png" alt="Маршрут по секретам">
+    <figcaption>Логичный маршрут: North Yankton → Chiliad/Blaine → Chaparral → Los Santos → побережье</figcaption>
+  </figure>
+</div>
+</section>
+
+<!-- СОВЕТЫ -->
+<section id="tips">
+<h2>💡 Советы и порядок прохождения</h2>
+<div class="warn">Сохраняйся вручную перед Fort Zancudo, подводными заплывами и доставкой альтруистам — по свежим гайдам это самые «смертельные» точки.</div>
+<ul>
+  <li><b>Рано, без условий:</b> затонувшее НЛО, подводные кейсы (Banning на мелководье первым), Adder у Sessanta Nove, ограбления магазинов.</li>
+  <li><b>Середина игры:</b> доки Sonar + бочки ядерных отходов, альтруисты ($100к + RPG), Duke O'Death.</li>
+  <li><b>После 100%:</b> три летающих НЛО, «The Last One», золотые пейоте → Бигфут, мурал на Чилиад в грозу.</li>
+  <li><b>Боковые линии на любом этапе:</b> Letter Scraps (детектив), Spaceship Parts (Space Docker), Epsilon, Murder Mystery шахты.</li>
+  <li>Лестеровские убийства — вкладывай выручку в акции до финала сюжета, дальше доллары уже не нужны.</li>
+</ul>
+<p style="color:var(--muted);font-size:.85rem;margin-top:16px">Источники: howtoplayhub.com (проверено 09.2026), pixeltwelve.com (обновлено 08.2026), g2a.com/news, gamers.wiki, gtamap.io, lvl.su, gtaintel.com. Требует проверки перед «постовыми» цитатами сумм: значения кейсов в разных версиях игры немного расходятся.</p>
+</section>
+</div>
+
+<script>
+const markers=[
+ // x,y in 4096px coords, type, title, text
+ {x:2000,y:1100,t:'eegg',ti:'Mount Chiliad',s:'Мурал на канатке. НЛО за 100% в ~3:00 в грозу. Лицо-пасхалка на склоне. На вершину поднимайся пешком или на канатке от станции внизу.'},
+ {x:1700,y:1600,t:'weapon',ti:'Fort Zancudo',s:'Истребитель Lazer, танки Rhino, Cargobob, склад оружия. НЛО за 100% сверху. Вход = 4 звезды, сохранись.'},
+ {x:900,y:800,t:'eegg',ti:'Paleto Bay / Paleto Cove',s:'Затонувшее НЛО к северо-востоку в океане (без условий). Доки Sonar Collections ($250к) → подлодка + бочки отходов.'},
+ {x:2400,y:1750,t:'eegg',ti:'Alamo Sea',s:'Соленое озеро. Разбившийся самолёт с оружием. Пир Galilee — гидросамолёт Dodo.'},
+ {x:2900,y:1800,t:'eegg',ti:'Sandy Shores',s:'Лагерь хиппи «Beam Me Up» — НЛО за 100%. Yellow Jack Inn — кровавые следы. Аэродром — стант-самолёт Mallard.'},
+ {x:3150,y:950,t:'eegg',ti:'Mount Gordo',s:'Призрак Джолин на восточном пике, 23:00–00:00, надпись JOCK. Кейс $8000 под разбившимся самолётом-опылителем.'},
+ {x:1000,y:3400,t:'car',ti:'Los Santos (центр)',s:'Парковки со спорткарами, магазины для ограблений, амму-нации.'},
+ {x:1000,y:3250,t:'car',ti:'Rockford Hills — Portola Drive',s:'Adder (самая быстрая тачка) у Sessanta Nove. Super Diamond за «Мальчишник».'},
+ {x:1600,y:3100,t:'car',ti:'LSIA',s:'Mammatus, Cuban 800, Velum, Shamal, Luxor, Atomic Blimp по звонку.'},
+ {x:800,y:1300,t:'money',ti:'Pacific Bluffs (океан)',s:'Кейс $25 000 у затонувшей субмарины — самый жирный подводный тайник.'},
+ {x:1500,y:1450,t:'money',ti:'Chiliad Mountain State Wilderness',s:'Лагерь альтруистов: 4 доставки Тревором → бойня → 4×$25 000 + RPG.'},
+ {x:1300,y:1900,t:'eegg',ti:'Great Chaparral',s:'Заброшенная шахта: взорви вход, внутри труп и детектив Айзека. Рядом событие «No Country for Old Men».'},
+ {x:2200,y:2000,t:'eegg',ti:'Событие «Thelma & Louise»',s:'Случайное событие у дамбы — парочка и кабриолет. Дальше ты знаешь.'},
+ {x:1900,y:2600,t:'eegg',ti:'Braddock Pass',s:'Золотое дерево, светится только ночью.'},
+ {x:2900,y:3000,t:'money',ti:'Palomino Highlands',s:'Кейсы: пароход $7 000 (колесо) и разбитый самолёт $16 500 (под хвостом).'},
+ {x:2450,y:3050,t:'money',ti:'Tataviam / N.O.O.S.E.',s:'Кейс $20 000 в корме сухогруза.'},
+ {x:1250,y:3350,t:'car',ti:'Strawberry',s:'Ночной спавн Unmarked Police Cruiser под эстакадой Olympic Fwy.'},
+ {x:2900,y:2600,t:'eegg',ti:'Cypress Flats — склад Fridgit',s:'Снеговик за коробками: стреляй сквозь щель ворот.'},
+];
+const box=document.getElementById('mapbox');
+const tip=document.getElementById('tip');
+const img=document.getElementById('gmap');
+function place(){
+  document.querySelectorAll('.marker').forEach(m=>m.remove());
+  const r=img.getBoundingClientRect();
+  markers.forEach(mk=>{
+    const d=document.createElement('div');
+    d.className='marker '+mk.t;
+    d.style.left=(mk.x/4096*100)+'%';
+    d.style.top=(mk.y/4096*100)+'%';
+    d.addEventListener('mouseenter',e=>{
+      tip.innerHTML='<b>'+mk.ti+'</b><br>'+mk.s;
+      tip.style.display='block';
+      const br=box.getBoundingClientRect();
+      let lx=e.clientX-br.left+12, ly=e.clientY-br.top+12;
+      if(lx>br.width-280) lx-=300;
+      if(ly>br.height-140) ly-=160;
+      tip.style.left=lx+'px'; tip.style.top=ly+'px';
+    });
+    d.addEventListener('mouseleave',()=>{tip.style.display='none'});
+    box.appendChild(d);
+  });
+}
+img.addEventListener('load',place);
+place();
+window.addEventListener('resize',place);
+</script>
+</body>
+</html>
